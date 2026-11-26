@@ -1,0 +1,148 @@
+/* style.css
+   ------------------------------------------------------------
+   The styles for the page and for the stage panel.
+   The colors and fonts come from the variables in lib/console/console.css.
+   ------------------------------------------------------------ */
+
+* {
+    box-sizing: border-box;
+}
+
+/* The page background looks like dark wood. */
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 16px;
+    font-family: var(--font-text);
+    color: var(--color-parchment);
+    background-color: var(--color-wood);
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.12) 0px,
+            rgba(0, 0, 0, 0.12) 1px,
+            transparent 1px,
+            transparent 22px
+        ),
+        radial-gradient(ellipse at top, #4a2e18, var(--color-wood) 70%);
+}
+
+
+/* ===== TITLE ===== */
+
+.banner {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.banner h1 {
+    margin: 0;
+    font-family: var(--font-title);
+    font-size: 2.2rem;
+    letter-spacing: 0.08em;
+    color: var(--color-gold-light);
+    text-shadow: 0 2px 0 #000, 0 0 12px rgba(201, 162, 74, 0.5);
+}
+
+
+/* ===== LAYOUT: the stage on the left, the console on the right ===== */
+
+.layout {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* On small screens, the stage goes above the console. */
+@media (max-width: 860px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .banner h1 {
+        font-size: 1.5rem;
+    }
+}
+
+
+/* ===== STAGE PANEL ===== */
+
+.stage {
+    background:
+        radial-gradient(ellipse at center, var(--color-parchment) 55%, var(--color-parchment-dark) 100%);
+    color: var(--color-ink);
+    border: 3px double var(--color-gold);
+    border-radius: 6px;
+    box-shadow:
+        inset 0 0 40px rgba(110, 70, 20, 0.45),
+        0 6px 18px rgba(0, 0, 0, 0.6);
+    padding: 16px;
+}
+
+.stage-heading {
+    margin: 12px 0 6px 0;
+    font-family: var(--font-title);
+    font-size: 1rem;
+    border-bottom: 1px solid var(--color-wood-light);
+}
+
+/* The first heading does not need space above it. */
+.stage-heading:first-child {
+    margin-top: 0;
+}
+
+/* The map box. It keeps its size, also when it is empty. */
+.stage-map {
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 2px dashed var(--color-wood-light);
+    border-radius: 4px;
+    background-color: rgba(110, 70, 20, 0.08);
+}
+
+/* A picture inside the map box fills the whole box. */
+.stage-map img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.stage-health {
+    margin: 0;
+    font-size: 1.4rem;
+    letter-spacing: 0.2em;
+    color: var(--color-ink-red);
+}
+
+/* Grey italic text that shows "there is nothing here yet" */
+.placeholder {
+    font-size: 1.05rem;
+    font-style: italic;
+    letter-spacing: normal;
+    color: rgba(43, 29, 14, 0.5);
+}
+
+.stage-inventory {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+    font-size: 1.1rem;
+}
+
+/* A small gold star in front of every item */
+.stage-inventory li::before {
+    content: "✦ ";
+    color: var(--color-gold);
+}
+
+/* No star in front of the placeholder */
+.stage-inventory li.placeholder::before {
+    content: none;
+}

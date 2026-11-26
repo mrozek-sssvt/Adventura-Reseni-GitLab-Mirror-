@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26324d"/>
+      <stop offset="0.6" stop-color="#7a5a6a"/>
+      <stop offset="1" stop-color="#d9935a"/>
+    </linearGradient>
+    <clipPath id="arch">
+      <path d="M135 170 V125 A25 25 0 0 1 185 125 V170 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Sky and moon -->
+  <rect width="320" height="200" fill="url(#sky)"/>
+  <circle cx="196" cy="34" r="13" fill="#f3e3b5"/>
+  <circle cx="40" cy="22" r="1.2" fill="#f3e3b5"/>
+  <circle cx="120" cy="14" r="1" fill="#f3e3b5"/>
+  <circle cx="300" cy="60" r="1.2" fill="#f3e3b5"/>
+
+  <!-- Hills -->
+  <path d="M0 150 Q80 122 160 146 T320 138 V200 H0 Z" fill="#3e4a30"/>
+
+  <!-- Wall between the towers -->
+  <rect x="90" y="85" width="140" height="85" fill="#857b69"/>
+  <g fill="#857b69">
+    <rect x="92" y="75" width="12" height="10"/>
+    <rect x="112" y="75" width="12" height="10"/>
+    <rect x="132" y="75" width="12" height="10"/>
+    <rect x="152" y="75" width="12" height="10"/>
+    <rect x="172" y="75" width="12" height="10"/>
+    <rect x="192" y="75" width="12" height="10"/>
+    <rect x="212" y="75" width="12" height="10"/>
+  </g>
+
+  <!-- Left tower -->
+  <rect x="40" y="50" width="50" height="120" fill="#978d79"/>
+  <g fill="#978d79">
+    <rect x="40" y="40" width="10" height="10"/>
+    <rect x="60" y="40" width="10" height="10"/>
+    <rect x="80" y="40" width="10" height="10"/>
+  </g>
+  <path d="M61 80 V72 A4 4 0 0 1 69 72 V80 Z" fill="#2a1f17"/>
+  <path d="M61 115 V107 A4 4 0 0 1 69 107 V115 Z" fill="#2a1f17"/>
+
+  <!-- Right tower -->
+  <rect x="230" y="50" width="50" height="120" fill="#978d79"/>
+  <g fill="#978d79">
+    <rect x="230" y="40" width="10" height="10"/>
+    <rect x="250" y="40" width="10" height="10"/>
+    <rect x="270" y="40" width="10" height="10"/>
+  </g>
+  <path d="M251 80 V72 A4 4 0 0 1 259 72 V80 Z" fill="#f0b45a"/>
+  <path d="M251 115 V107 A4 4 0 0 1 259 107 V115 Z" fill="#2a1f17"/>
+
+  <!-- Flags -->
+  <line x1="65" y1="40" x2="65" y2="14" stroke="#3b2414" stroke-width="2"/>
+  <path d="M66 14 L86 19 L66 25 Z" fill="#8b1e1e"/>
+  <line x1="255" y1="40" x2="255" y2="14" stroke="#3b2414" stroke-width="2"/>
+  <path d="M256 14 L276 19 L256 25 Z" fill="#8b1e1e"/>
+
+  <!-- Gate with the portcullis -->
+  <path d="M135 170 V125 A25 25 0 0 1 185 125 V170 Z" fill="#2a1f17"/>
+  <g clip-path="url(#arch)" stroke="#6b5a3e" stroke-width="2.5">
+    <line x1="142" y1="95" x2="142" y2="150"/>
+    <line x1="151" y1="95" x2="151" y2="150"/>
+    <line x1="160" y1="95" x2="160" y2="150"/>
+    <line x1="169" y1="95" x2="169" y2="150"/>
+    <line x1="178" y1="95" x2="178" y2="150"/>
+    <line x1="130" y1="118" x2="190" y2="118"/>
+    <line x1="130" y1="134" x2="190" y2="134"/>
+  </g>
+  <path d="M132 170 V125 A28 28 0 0 1 188 125 V170" fill="none" stroke="#5e5547" stroke-width="4"/>
+
+  <!-- Road -->
+  <path d="M138 170 L182 170 L220 200 L100 200 Z" fill="#a08c64"/>
+
+  <!-- Torches beside the gate -->
+  <rect x="122" y="128" width="3" height="10" fill="#3b2414"/>
+  <path d="M123.5 118 Q119 126 123.5 129 Q128 126 123.5 118 Z" fill="#f0b45a"/>
+  <rect x="195" y="128" width="3" height="10" fill="#3b2414"/>
+  <path d="M196.5 118 Q192 126 196.5 129 Q201 126 196.5 118 Z" fill="#f0b45a"/>
+</svg>

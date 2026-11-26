@@ -1,0 +1,205 @@
+/* console.css
+   ------------------------------------------------------------
+   The styles for the console window and the keyboard.
+
+   All colors and fonts are CSS variables in :root.
+   Change them here to change the look of the whole page.
+   ------------------------------------------------------------ */
+
+/* ===== THEME ===== */
+:root {
+    --color-ink: #2b1d0e;             /* dark brown text, like old ink */
+    --color-ink-red: #8b1e1e;         /* red ink for the player's commands */
+    --color-parchment: #f1e2bd;       /* old paper */
+    --color-parchment-dark: #d4bb85;  /* the burnt edges of the paper */
+    --color-wood: #2e1b0e;            /* dark wood */
+    --color-wood-light: #5a3a22;      /* lighter wood */
+    --color-gold: #c9a24a;            /* gold details */
+    --color-gold-light: #ecd28b;
+    --color-leather: #6b2a1a;         /* red leather for special keys */
+
+    --font-title: "Cinzel", Georgia, serif;
+    --font-text: "EB Garamond", Georgia, serif;
+}
+
+
+/* ===== CONSOLE WINDOW ===== */
+
+.console-root {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* The console looks like an old piece of parchment. */
+.console-window {
+    background:
+        radial-gradient(ellipse at center, var(--color-parchment) 60%, var(--color-parchment-dark) 100%);
+    color: var(--color-ink);
+    border: 3px double var(--color-gold);
+    border-radius: 6px;
+    box-shadow:
+        inset 0 0 40px rgba(110, 70, 20, 0.45),
+        0 6px 18px rgba(0, 0, 0, 0.6);
+    padding: 16px 20px;
+    font-family: var(--font-text);
+    font-size: 1.2rem;
+}
+
+/* The lines of text. This part scrolls when there are many lines. */
+.console-output {
+    height: 300px;
+    overflow-y: auto;
+}
+
+.console-output p {
+    margin: 0;
+    min-height: 1.35em;      /* so that print("") makes a visible empty line */
+    line-height: 1.35;
+    white-space: pre-wrap;   /* so that "\n" and extra spaces are visible */
+}
+
+/* The lines that the player typed */
+.console-echo {
+    color: var(--color-ink-red);
+    font-style: italic;
+}
+
+/* The line where the player types */
+.console-input-line {
+    border-top: 1px dashed var(--color-wood-light);
+    margin-top: 8px;
+    padding-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.console-prompt {
+    color: var(--color-ink-red);
+    font-weight: 600;
+}
+
+.console-input-text {
+    white-space: pre;        /* show spaces at the end of the text too */
+}
+
+/* The blinking cursor */
+.console-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background-color: var(--color-ink);
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* ===== KEYBOARD ===== */
+
+/* The keyboard is a wooden board. */
+.keyboard {
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.08) 0px,
+            rgba(0, 0, 0, 0.08) 2px,
+            transparent 2px,
+            transparent 14px
+        ),
+        linear-gradient(var(--color-wood-light), var(--color-wood));
+    border: 2px solid var(--color-gold);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    user-select: none;
+}
+
+.keyboard-row {
+    display: flex;
+    gap: 6px;
+}
+
+/* One key looks like a small ivory tile. */
+.key {
+    flex-basis: 0;           /* JavaScript sets flex-grow, so the keys have the right width */
+    min-width: 0;
+    height: 44px;
+    padding: 0;
+    font-family: var(--font-text);
+    font-size: 1.2rem;
+    color: var(--color-ink);
+    background: linear-gradient(#f3e7c6, #d6c193);
+    border: 1px solid #6b4f2a;
+    border-radius: 6px;
+    box-shadow: 0 3px 0 #4a3418;
+    cursor: pointer;
+}
+
+.key:hover {
+    background: linear-gradient(#fbf1d6, #e0cda2);
+}
+
+/* A key that is pressed now (with the mouse or with the real keyboard) */
+.key:active,
+.key-pressed {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #4a3418;
+}
+
+/* Special keys (Enter, Shift, Backspace, Space) are red leather with gold text. */
+.key-special {
+    font-family: var(--font-title);
+    font-size: 0.85rem;
+    color: var(--color-gold-light);
+    background: linear-gradient(#8a3a26, var(--color-leather));
+}
+
+.key-special:hover {
+    background: linear-gradient(#9c4630, #7a311f);
+}
+
+/* The Shift key when it is turned on */
+.key-active {
+    color: var(--color-wood);
+    background: linear-gradient(var(--color-gold-light), var(--color-gold));
+}
+
+/* An empty place in a row */
+.key-spacer {
+    flex-basis: 0;
+}
+
+
+/* ===== SMALL SCREENS (phones) ===== */
+@media (max-width: 600px) {
+    .console-output {
+        height: 220px;
+    }
+
+    .keyboard {
+        padding: 6px;
+        gap: 4px;
+    }
+
+    .keyboard-row {
+        gap: 3px;
+    }
+
+    .key {
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    .key-special {
+        font-size: 0.6rem;
+    }
+}

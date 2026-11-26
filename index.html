@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure</title>
+    <link rel="icon" href="assets/icons/shield.svg" type="image/svg+xml">
+
+    <!-- Medieval fonts from Google Fonts (they also have all Czech letters) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- First the console library styles, then the page styles -->
+    <link rel="stylesheet" href="lib/console/console.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="banner">
+        <h1>⚜ Adventure ⚜</h1>
+    </header>
+
+    <main class="layout">
+
+        <!-- THE STAGE
+             This panel shows pictures and information about the game.
+             The console library does NOT change it.
+             Later, you will change it yourself with document.querySelector(). -->
+        <aside id="stage" class="stage">
+
+            <!-- The map of the current room.
+                 You can put a picture inside, for example from assets/rooms/. -->
+            <h3 class="stage-heading">Map</h3>
+            <div id="room-map" class="stage-map">
+                <span class="placeholder">No map yet</span>
+            </div>
+
+            <!-- The health of the player -->
+            <h3 class="stage-heading">Health</h3>
+            <p id="health" class="stage-health">
+                <span class="placeholder">No health yet</span>
+            </p>
+
+            <!-- The things that the player carries -->
+            <h3 class="stage-heading">Inventory</h3>
+            <ul id="inventory" class="stage-inventory">
+                <li class="placeholder">Nothing yet</li>
+            </ul>
+
+        </aside>
+
+        <!-- THE CONSOLE
+             This element is empty. startConsole("#console") in app.mjs
+             draws the console window and the keyboard into it. -->
+        <section id="console"></section>
+
+    </main>
+
+    <!-- type="module" lets app.mjs use "import" -->
+    <script type="module" src="app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <defs>
+    <pattern id="stones" width="40" height="20" patternUnits="userSpaceOnUse">
+      <rect width="40" height="20" fill="#5b5246"/>
+      <path d="M0 0 H40 M0 10 H40 M20 0 V10 M0 10 V20 M40 10 V20" stroke="#463f35" stroke-width="1.5"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.75" r="0.6">
+      <stop offset="0" stop-color="#f0b45a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#f0b45a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Stone wall -->
+  <rect width="320" height="150" fill="url(#stones)"/>
+  <rect width="320" height="200" fill="url(#glow)"/>
+
+  <!-- Wooden floor -->
+  <rect y="150" width="320" height="50" fill="#5e3f26"/>
+  <g stroke="#4a3018" stroke-width="1.5">
+    <line x1="0" y1="162" x2="320" y2="162"/>
+    <line x1="0" y1="176" x2="320" y2="176"/>
+    <line x1="0" y1="190" x2="320" y2="190"/>
+  </g>
+
+  <!-- Banners -->
+  <path d="M38 20 H72 V82 L55 72 L38 82 Z" fill="#8b1e1e"/>
+  <rect x="34" y="16" width="42" height="5" fill="#3b2414"/>
+  <circle cx="55" cy="45" r="8" fill="none" stroke="#c9a24a" stroke-width="2.5"/>
+  <path d="M248 20 H282 V82 L265 72 L248 82 Z" fill="#8b1e1e"/>
+  <rect x="244" y="16" width="42" height="5" fill="#3b2414"/>
+  <circle cx="265" cy="45" r="8" fill="none" stroke="#c9a24a" stroke-width="2.5"/>
+
+  <!-- Fireplace -->
+  <rect x="122" y="70" width="76" height="80" fill="#3a332b"/>
+  <rect x="116" y="64" width="88" height="8" fill="#2e2822"/>
+  <path d="M134 150 V102 A26 26 0 0 1 186 102 V150 Z" fill="#1a1410"/>
+  <path d="M146 150 Q140 128 152 114 Q152 128 160 132 Q158 112 168 102 Q170 124 176 130 Q182 140 174 150 Z" fill="#e0782a"/>
+  <path d="M152 150 Q150 136 158 128 Q160 138 166 140 Q170 146 166 150 Z" fill="#f6d36b"/>
+
+  <!-- Torches on the wall -->
+  <rect x="98" y="72" width="4" height="16" fill="#3b2414"/>
+  <path d="M100 58 Q94 68 100 73 Q106 68 100 58 Z" fill="#f0b45a"/>
+  <rect x="218" y="72" width="4" height="16" fill="#3b2414"/>
+  <path d="M220 58 Q214 68 220 73 Q226 68 220 58 Z" fill="#f0b45a"/>
+
+  <!-- Long table -->
+  <rect x="50" y="156" width="220" height="9" fill="#4a2e1a"/>
+  <rect x="62" y="165" width="7" height="25" fill="#3b2414"/>
+  <rect x="251" y="165" width="7" height="25" fill="#3b2414"/>
+
+  <!-- Things on the table: a cup, a candle and the rusty key -->
+  <path d="M90 156 L88 144 H100 L98 156 Z" fill="#9a7b4a"/>
+  <rect x="120" y="142" width="5" height="14" fill="#efe3c2"/>
+  <path d="M122.5 134 Q119.5 139 122.5 142 Q125.5 139 122.5 134 Z" fill="#f6d36b"/>
+  <g fill="none" stroke="#a5662c" stroke-width="2.5">
+    <circle cx="208" cy="151" r="4"/>
+    <line x1="212" y1="151" x2="228" y2="151"/>
+    <line x1="224" y1="151" x2="224" y2="155"/>
+    <line x1="228" y1="151" x2="228" y2="155"/>
+  </g>
+</svg>
